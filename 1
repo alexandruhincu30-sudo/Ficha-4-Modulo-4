@@ -1,0 +1,39 @@
+ #include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+#define MAX 255
+
+int main() {
+	char frase[MAX];
+	int frequencia[26] = {0};  
+	int i;
+
+	printf("Digite uma frase (maximo %d caracteres):\n", MAX - 1);
+	gets(frase);
+
+
+	for (i = 0; frase[i] != '\0'; i++) {
+		char c = tolower(frase[i]);  
+		
+		
+		if (c >= 'a' && c <= 'z') {
+
+			if (c != 'w' && c != 'y') 
+			{
+				frequencia[c - 'a']++;
+			}
+		}
+	}
+
+	
+	printf("Frequencia de caracteres:\n");
+	for (i = 0; i < 26; i++) {
+		char letra = 'a' + i;
+		
+
+		printf("%c: %d ", letra, frequencia[i]);
+	}
+	printf("\n");
+
+	return 0;
+}
